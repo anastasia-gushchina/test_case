@@ -1,0 +1,41 @@
+services:
+  web:
+    &base
+    build:
+      context: .
+      dockerfile: config/Dockerfile
+    command: web_dev
+    depends_on:
+      - redis
+    volumes:
+      # hot reload for development
+      - .:/app:cached
+      # это ничего не монтирует, но создает внутри контейнера папку,
+      - /app/venv
+    ports:
+      - 8000:8000
+    env_file:
+     - .env
+    networks:
+      - general
+
+  redis:
+    image: redis:alpine
+    sysctls:
+      - net.core.somaxconn=512
+    command: redis-server --requirepass "38DBFw13bEHE"
+    volumes:
+      - ./data/redis-data:/var/lib/redis
+      - ./data/redis-data/redis.conf:/usr/local/etc/redis/redis.conf
+    env_file:
+      - .env
+    environment:
+      REDIS_REPLICATION_MODE: master
+    networks:
+      - general
+    ports:
+      - 6379:6379
+
+networks:
+  general:
+

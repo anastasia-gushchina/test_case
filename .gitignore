@@ -1,0 +1,13 @@
+.env
+venv
+__pycache__
+*.pyc
+.idea
+Makefile
+*.mo
+data
+other
+static
+test.ipynb
+celerybeat-schedule
+pyproject.toml

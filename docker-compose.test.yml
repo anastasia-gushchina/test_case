@@ -1,0 +1,10 @@
+services:
+
+  test:
+    build:
+      context: .
+      dockerfile: config/Dockerfile.test
+    command: test
+    environment:
+      ENVIRONMENT: test
+
